@@ -53,6 +53,8 @@ Open the URL printed at the end. Reboot first if the installer enables the ADC o
 | Notifications | Configure Pushover keys and individual alerts. |
 | Settings | Change the page name, set sensor and browser update intervals, toggle gauge tick marks and time-to-target estimates, adjust an optional RGB status LED, calibrate empty and full hopper readings, and check GitHub for software updates. |
 
+For the PCB connection map and supplier list, see [hardware and parts](hardware/PARTS.md). The PCB layout is an unverified prototype; review the electrical checks there before fabrication.
+
 Read the illustrated [user guide](docs/USER_GUIDE.md). Estimates update with each new sensor sample. A gauge shows “calculating” until a rising trend is available, and the estimate may move as the grill or probe temperature changes.
 
 ## How it works
