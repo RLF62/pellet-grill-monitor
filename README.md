@@ -63,7 +63,7 @@ A recorded warmup example shows an estimate beneath the Grill gauge. It recalcul
 
 For the PCB connection map and supplier list, see [hardware and parts](hardware/PARTS.md). The PCB layout is an unverified prototype; review the electrical checks there before fabrication.
 
-[![Order PCB from OSH Park](https://oshpark.com/assets/badge-5b7ec47045b78aef6eb9d83b3bac6b1920de805e9a0c227658eac6e19a045b9c.png)](https://oshpark.com/shared_projects/NHjGORK5)
+[![Order PCB from OSH Park](https://oshpark.com/assets/badge-5b7ec47045b78aef6eb9d83b3bac6b1920de805e9a0c227658eac6e19a045b9c.png)](https://oshpark.com/shared_projects/Cw0KDfW4)
 
 Read the illustrated [user guide](docs/USER_GUIDE.md). Estimates update with each new sensor sample. A gauge shows “calculating” until a rising trend is available, and the estimate may move as the grill or probe temperature changes.
 
