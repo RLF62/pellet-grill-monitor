@@ -20,7 +20,7 @@ The software expects the ADS1115 at I²C address `0x49`. The original board layo
 
 ## PCB fabrication
 
-[View the shared PCB on OSH Park](https://oshpark.com/shared_projects/NHjGORK5). This order link was supplied by the project owner. This is the owner's revised shared project after changing the ADC module. The exact OSH Park revision could not be independently matched to the DipTrace attachment; confirm the module footprint, pinout, and the electrical checks below before ordering or assembling a board.
+[View the shared PCB on OSH Park](https://oshpark.com/shared_projects/Cw0KDfW4). This order link was supplied by the project owner. This is the owner's latest shared project link, supplied after the separate RGB resistor revision. The exact OSH Park revision could not be independently matched to the DipTrace attachment; confirm the module footprint, pinout, and the electrical checks below before ordering or assembling a board.
 
 ## Parts and supplier links
 
