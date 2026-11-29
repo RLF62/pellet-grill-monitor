@@ -18,7 +18,7 @@ The revised DipTrace footprint labels the LED leads **1 Red, 2 Common Cathode, 3
 
 ## PCB fabrication
 
-[View the shared PCB on OSH Park](https://oshpark.com/shared_projects/taqBaOOp). This order link was supplied by the project owner. The exact OSH Park revision could not be independently matched to the DipTrace attachment, and the electrical checks below still apply before ordering or assembling a board.
+[View the shared PCB on OSH Park](https://oshpark.com/shared_projects/NHjGORK5). This order link was supplied by the project owner. This is the owner's revised shared project after changing the ADC module. The exact OSH Park revision could not be independently matched to the DipTrace attachment; confirm the module footprint, pinout, and the electrical checks below before ordering or assembling a board.
 
 ## Parts and supplier links
 
