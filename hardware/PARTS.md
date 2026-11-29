@@ -16,6 +16,10 @@ This list corresponds to Rick's DipTrace PCB layout and the four inputs expected
 
 The software expects the ADS1115 at I²C address `0x49`. The original board layout connects its address pin to 5 V. Confirm the selected module's address jumper and supply behavior.
 
+## PCB fabrication
+
+[View the shared PCB on OSH Park](https://oshpark.com/shared_projects/taqBaOOp). This order link was supplied by the project owner. The exact OSH Park revision could not be independently matched to the DipTrace attachment, and the electrical checks below still apply before ordering or assembling a board.
+
 ## Parts and supplier links
 
 | Item | Qty | Supplier | Notes |
