@@ -37,12 +37,12 @@ The software expects the ADS1115 at I²C address `0x49`. The original board layo
 | 2.5 mm mono panel-mount jack | 3 | [ACE4Parts](https://ace4parts.com/collections/2-5mm-connector/products/mono-2-conductor-2-5mm-snap-in-type) | For the three ThermoWorks probe connections; confirm mechanical fit and tip/sleeve contacts. |
 | Right-angle 3.5 mm stereo pigtail | Optional | [Adafruit](https://www.adafruit.com/product/1700) or [Amazon example](https://www.amazon.com/dp/B0GR94SSRJ) | Listed as a wiring accessory only; it is **not** a direct mate for the probes' 2.5 mm jacks. Check the intended use before ordering. |
 
-The DipTrace layout also contains a common-cathode RGB LED, three 100 kΩ 0805 resistors for the probe dividers, one 26 Ω 0805 LED resistor, headers, and JST-style sensor/power connectors. Select exact resistor, LED, connector, and header part numbers after validating the circuit and footprints.
+The DipTrace layout also contains a common-cathode RGB LED, three 100 kΩ 0805 resistors for the probe dividers, one 470 Ω 0805 LED resistor (R4), headers, and JST-style sensor/power connectors. Select exact resistor, LED, connector, and header part numbers after validating the circuit and footprints.
 
 ## Before fabricating the PCB
 
 1. The layout feeds the Makerfabs ADC module from **5 V** and runs SDA/SCL directly to the Pi's **3.3 V GPIO**. Check the module schematic or measure its I²C idle voltage. If the module pulls I²C up to 5 V, revise the board to power it safely from 3.3 V with compatible sensor signals, or add proper bidirectional level shifting. An ADS1115 board from another supplier may also have a different footprint.
-2. The RGB LED has one **26 Ω resistor in the common-cathode leg**, shared by all three colors. Check LED current against GPIO limits and use a separate suitable series resistor per color before using the board.
+2. The revised DipTrace file specifies **R4 = 470 Ω, 0805** in the RGB LED's common-cathode leg, shared by all three colors. A shared resistor makes current and color balance vary as more channels light; verify LED/GPIO current and brightness, and consider a separate suitable series resistor for each color in a later PCB revision.
 3. Confirm the Pi power input path, connector polarity, regulator/rail voltage, and grounding on the actual board. Verify every sensor's output is within the ADC's powered input range.
 4. The software's thermistor and pellet conversions reflect the original installation. Verify measured temperatures against a trusted thermometer and calibrate the hopper after assembly.
 
