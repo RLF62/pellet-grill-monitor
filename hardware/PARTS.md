@@ -14,7 +14,9 @@ This list corresponds to Rick's DipTrace PCB layout and the four inputs expected
 | Pi GPIO27 / header 13 | Green LED | Common-cathode RGB LED |
 | Pi GPIO22 / header 15 | Blue LED | Common-cathode RGB LED |
 
-The revised DipTrace footprint labels the LED leads **1 Red, 2 Common Cathode, 3 Green, 4 Blue**. These are the footprint's labels, not a guarantee of the order seen when viewing the loose LED or the back of the PCB. The row reverses when viewed from the opposite side. Confirm the actual LED's cathode and each color lead with its datasheet or a current-limited diode test before soldering; a different manufacturer's four-lead RGB LED can use a different order.\n\nThe software expects the ADS1115 at I²C address `0x49`. The original board layout connects its address pin to 5 V. Confirm the selected module's address jumper and supply behavior.
+The revised DipTrace footprint labels the LED leads **1 Red, 2 Common Cathode, 3 Green, 4 Blue**. These are the footprint's labels, not a guarantee of the order seen when viewing the loose LED or the back of the PCB. The row reverses when viewed from the opposite side. Confirm the actual LED's cathode and each color lead with its datasheet or a current-limited diode test before soldering; a different manufacturer's four-lead RGB LED can use a different order.
+
+The software expects the ADS1115 at I²C address `0x49`. The original board layout connects its address pin to 5 V. Confirm the selected module's address jumper and supply behavior.
 
 ## PCB fabrication
 
@@ -25,8 +27,9 @@ The revised DipTrace footprint labels the LED leads **1 Red, 2 Common Cathode, 3
 | Item | Qty | Supplier | Notes |
 | --- | ---: | --- | --- |
 | Raspberry Pi Zero 2 W, SC0721 | 1 | [DigiKey](https://www.digikey.com/en/products/detail/raspberry-pi/SC0721/24627135) | Use a suitable header for the board. |
-| ADS1115 16-bit, four-channel module, Makerfabs MSO1115AD | 1 | [Makerfabs](https://www.makerfabs.com/4-channel-a-d-module-ads1115.html) | The PCB footprint is for the original ten-pin single-row module. Check physical and electrical pinout before substituting another ADS1115 board. |
-| 5 mm through-hole common-cathode RGB LED, OWOFYDR (candidate) | 1 | [Amazon](https://www.amazon.com/dp/B09BHV92WD) | Confirm common cathode and color lead order against the DipTrace footprint before fitting; the listing alone does not establish an exact pinout. |\n| ThermoWorks TX-1003X-AP high-temperature air probe | 1 | [ThermoWorks](https://www.thermoworks.com/products/tx-1003x-ap) | Grill temperature, A0. |
+| ADS1115 16-bit, four-channel module, Makerfabs MSO1115AD | 1 | [Makerfabs](https://www.makerfabs.com/4-channel-a-d-module-ads1115.html) | The revised DipTrace layout identifies Makerfabs SKU MSO1115AD on a ten-pin single-row header. Verify the module's dimensions, header order, supply, and I²C voltage before assembly. |
+| 5 mm through-hole common-cathode RGB LED, OWOFYDR (candidate) | 1 | [Amazon](https://www.amazon.com/dp/B09BHV92WD) | Confirm common cathode and color lead order against the DipTrace footprint before fitting; the listing alone does not establish an exact pinout. |
+| ThermoWorks TX-1003X-AP high-temperature air probe | 1 | [ThermoWorks](https://www.thermoworks.com/products/tx-1003x-ap) | Grill temperature, A0. |
 | ThermoWorks TX-1004X-SP penetration probe | 2 | [ThermoWorks](https://www.thermoworks.com/products/tx-1004x-sp) | Food temperatures, A1 and A2. |
 | Olimex SNS-GP2Y0A21YK0F distance sensor | 1 | [DigiKey](https://www.digikey.com/en/products/detail/olimex-ltd/SNS-GP2Y0A21YK0F/21662340) | Hopper level, A3; calibrate empty and full after installation. |
 | 5 V, 2 A, center-positive 5.5 × 2.1 mm barrel supply | 1 | [SparkFun](https://www.sparkfun.com/wall-adapter-power-supply-5vdc-2a-barrel-jack.html) | SparkFun notes that voltage can fall to 4.5 V near the full 2 A load; measure voltage at the Pi under load. |
