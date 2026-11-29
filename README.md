@@ -6,6 +6,24 @@ A Raspberry Pi dashboard for a sensor-equipped Traeger grill. It shows grill and
 
 [Open the simulated Traeger Grill Monitor](https://rlf62.github.io/pellet-grill-monitor/demo/). It runs with sample readings in your browser. Try the cook presets, gauge tick marks, and estimated time-to-target controls without connecting to a grill or sending alerts.
 
+## One-line install
+
+On a **fresh Raspberry Pi OS Lite 32-bit (Trixie 13 or newer)** Pi with Python 3.12+ and compatible ADS1115 hardware, sign in as the regular Pi user and run:
+
+```bash
+sudo apt update && sudo apt install -y git && git clone https://github.com/RLF62/pellet-grill-monitor.git && sudo bash pellet-grill-monitor/install.sh --port-80
+```
+
+Open the URL printed at the end. Reboot first if the installer enables the ADC overlay. Omit `--port-80` to use port 8081 only. Add `--rgb-led` for a common-cathode LED wired red GPIO 17, green GPIO 27 and blue GPIO 22; it enables a brightness slider and may require a reboot. The `--port-80` option uses an Apache rule that admits `192.168.1.0/24`. If your LAN uses another range, follow the [other-subnet steps](docs/INSTALL.md#using-a-different-lan-subnet) before installing, or omit `--port-80` and open port 8081. The installer stops if an older PHP monitor or new service already exists. See [installation and hardware](docs/INSTALL.md) for details. The source repository is public. The dashboard itself is intended for the trusted LAN and has no public Internet login.
+
+## First use
+
+1. Check the [hardware and supplier list](hardware/PARTS.md) before powering a custom board. The shared PCB is an unverified prototype; confirm its ADC supply and I²C voltage, LED resistors, polarity, and connector pinout.
+2. Follow the [fresh-install instructions](docs/INSTALL.md). Reboot if prompted, then open the address printed by the installer from a device on the same trusted LAN.
+3. In **Settings → Calibrate hopper level**, record stable Empty and Full readings. Compare the displayed grill and probe temperatures with a trusted thermometer.
+4. In **Cook Presets**, save a name and targets, then activate the cook. Targets and time estimates are for monitoring; set and verify the grill's own controls separately.
+5. If you want alerts, enter Pushover credentials in **Notifications**, enable the desired alerts, and send a test message. Alerts remain off until enabled. Follow the [first-cook walkthrough](docs/USER_GUIDE.md#your-first-cook) for the full sequence.
+
 ## Settings
 
 The dashboard flags a pellet reading outside the saved calibration range instead of presenting it as an empty hopper. When the hopper level has declined steadily for long enough, it also estimates hours of pellets remaining. The estimate disappears when the sensor is unavailable or the trend is unreliable.
@@ -34,16 +52,6 @@ A recorded warmup example shows an estimate beneath the Grill gauge. It recalcul
 
 ![Recorded grill warmup showing about 14 minutes to target](docs/images/time-to-target.png)
 
-## One-line install
-
-On **Raspberry Pi OS Lite 32-bit (Trixie 13 or newer)** with Python 3.12+ and matching ADS1115 hardware, run this as the normal Pi user:
-
-```bash
-sudo apt update && sudo apt install -y git && git clone https://github.com/RLF62/pellet-grill-monitor.git && sudo bash pellet-grill-monitor/install.sh --port-80
-```
-
-Open the URL printed at the end. Reboot first if the installer enables the ADC overlay. Omit `--port-80` to use port 8081 only. Add `--rgb-led` for a common-cathode LED wired red GPIO 17, green GPIO 27 and blue GPIO 22; it enables a brightness slider and may require a reboot. The bundled Apache config allows the `192.168.1.0/24` trusted LAN; review it for another subnet. The installer stops if an older PHP monitor or new service already exists. See [installation and hardware](docs/INSTALL.md) for details. The source repository is public. The dashboard itself is intended for the trusted LAN and has no public Internet login.
-
 ## Screens
 
 | Page | Features |
@@ -64,7 +72,6 @@ Read the illustrated [user guide](docs/USER_GUIDE.md). Estimates update with eac
 `collector.py` reads the ADS1115 and Pi and writes `data/readings.csv`. `app.py` serves the dashboard on port 8081, optionally behind Apache on port 80. `cook_presets.py` manages recipes and chart sessions. `notification_worker.py` handles alerts. The three systemd services start on boot. Calibration is specific to the original sensors and should be verified against trusted measurements on another grill.
 
 Runtime files in `data/`, credentials and settings in `private/`, and the old rollback copy in `legacy_backup/` are excluded from Git. Back them up separately. The installer was exercised on a Pi Zero W running Raspberry Pi OS Trixie and Python 3.13. The original grill uses a custom external activity LED on GPIO 27 and a 400 kHz I²C bus; those site-specific boot settings are not added by the general installer. The new app does not read the previous PHP installation.
-
 
 ## Software updates
 
