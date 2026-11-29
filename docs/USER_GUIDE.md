@@ -2,6 +2,15 @@
 
 [README](../README.md) · [Install and hardware](INSTALL.md)
 
+## Your first cook
+
+1. Open the monitor address printed during installation on a phone or computer connected to the same trusted LAN. Check that **Last sample** advances and that the grill and connected probe temperatures look reasonable. If a reading is missing, use [When readings stop](#when-readings-stop).
+2. In **Settings**, select °F or °C, then calibrate the hopper with stable **Empty** and **Full** readings. Compare temperatures with a trusted thermometer before relying on alerts.
+3. If using Pushover, open **Notifications**, save the application token and user key, enable the alerts you want, and send a test. Leave them off if you do not want messages.
+4. Open **Cook Presets**, save a cook name and targets, then activate it. This starts a fresh chart session and may send a cook-start alert if enabled. Set the actual grill temperature on the grill itself.
+5. Watch the gauges and pellet level during the cook. Estimates can move as new readings arrive. Stop the cook in **Cook Presets** when finished; the session remains in **View saved cook history**.
+6. Before changing SD cards or reinstalling, use **Settings → Download your grill data**. For normal power-off, use **Shut down Pi…** and wait for activity to stop before unplugging it.
+
 ## Dashboard
 
 ![Dashboard with live gauges, target marks and chart](images/dashboard.png)
