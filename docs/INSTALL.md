@@ -15,6 +15,10 @@ The installer is for a **fresh Raspberry Pi OS Lite 32-bit (Trixie 13 or newer, 
 
 The installer adds an ADS1115 overlay at I²C address `0x49` if the four channels are absent. Confirm I²C power and voltage, pin wiring, sensor types and calibration against a trusted thermometer before using readings or alerts. The collector uses 5000 raw counts as empty and 24600 as full by default. Calibrate both values in Settings for your hopper and sensor. With a rising signal, a reading far below the calibrated empty point is shown as unavailable instead of reporting an empty hopper. Check sensor power, ground, connector and A3 signal if that happens.
 
+## Before powering a custom board
+
+Read the [parts list and PCB notes](../hardware/PARTS.md). The shared OSH Park board is a prototype, and the supplied DipTrace footprint does not prove that a purchased module or LED has the same pin order. Check the power connector polarity, the ADS1115 module's supply and SDA/SCL voltage at the Pi, and each sensor's output range. Check the RGB LED's actual common-cathode and color leads; its red, green, and blue channels need suitable current limiting. Resolve those electrical checks before connecting the board to the Pi.
+
 ## Fresh install
 
 1. Prepare Raspberry Pi OS with network access and a regular account with `sudo`.
@@ -24,9 +28,22 @@ The installer adds an ADS1115 overlay at I²C address `0x49` if the four channel
    sudo apt update && sudo apt install -y git && git clone https://github.com/RLF62/pellet-grill-monitor.git && sudo bash pellet-grill-monitor/install.sh --port-80
    ```
 
-3. Reboot with `sudo reboot` if the installer requests it. Open the URL printed by the installer. Apache on port 80 admits loopback and `192.168.1.0/24`; change `deploy/apache-traeger.conf` for a different trusted subnet before installation. Omit `--port-80` to serve on port 8081 only.
+3. Reboot with `sudo reboot` if the installer requests it. Open the address printed by the installer from another device on the same trusted LAN. With `--port-80`, Apache accepts loopback and the `192.168.1.0/24` LAN. Without it, open `http://<pi-address>:8081/` instead.
 
 Run `bash pellet-grill-monitor/install.sh --check --port-80` for model, folder and ADC preflight. The installer refuses to overwrite an existing monitor service, old PHP collector, occupied port 8081 or customized Apache site. Do not run two collectors. A fresh Pi Zero W installation on Trixie with Python 3.13 was completed and verified. The installer checks the OS and Python version before installing packages. The original grill retains its site-specific `dtparam=i2c_arm_baudrate=400000` boot setting. Its former GPIO 27 activity LED overlay is removed when the optional RGB service takes control of that pin.
+
+## Using a different LAN subnet
+
+The one-line command above assumes your local addresses start with `192.168.1.`. For another subnet, clone first, edit the allowed range, and then install:
+
+```bash
+sudo apt update && sudo apt install -y git
+git clone https://github.com/RLF62/pellet-grill-monitor.git
+nano pellet-grill-monitor/deploy/apache-traeger.conf
+sudo bash pellet-grill-monitor/install.sh --port-80
+```
+
+In the `Require ip` line, replace `192.168.1.0/24` with your trusted LAN range (for example, `192.168.0.0/24`). Save the file before running the installer. If you do not need port 80, skip Apache by running `sudo bash pellet-grill-monitor/install.sh` and use port 8081. The dashboard has no public Internet login; keep access on a trusted LAN.
 
 ## Optional RGB Wi-Fi status LED
 
