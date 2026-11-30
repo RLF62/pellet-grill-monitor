@@ -16,7 +16,7 @@ This list is based on the latest owner-supplied DipTrace PCB revision (pellet-gr
 
 The latest DipTrace LED footprint labels its pads **1 Blue, 2 Green, 3 Common Cathode, 4 Red**. Viewed from the **top/component side with the flat edge of the LED outline on the left**, the physical pads run **Red – Common Cathode – Green – Blue** left to right. The footprint numbers run right to left in that view; flipping the board reverses the apparent order again. SparkFun's COM-00105 is common cathode and shows the same physical color sequence in its wiring guidance, but confirm the actual LED's flat/longest lead and mechanical lead spacing before soldering. The [LEDSupply RGB part](https://www.ledsupply.com/leds/5mm-rgb-common-anode) is **common anode** and is incompatible with this PCB and its active-high software.
 
-The software expects the ADS1115 at I²C address `0x49`. The original board layout connects its address pin to 5 V. Confirm the selected module's address jumper and supply behavior.
+The software expects the **single ADS1115** at I²C address `0x49`; that same ADC reads three temperature probes and the analog pellet distance sensor. The pellet sensor itself has no I²C address. The original board layout ties the module's address input high and supplies the module from 5 V; confirm its jumper, supply, and I²C voltage behavior. For a **future assembled PCB with the bare chip**, see the [onboard ADS1115 wiring and parts plan](ADS1115_ONBOARD.md), which defaults to 0x49 but offers a 0x48 assembly option.
 
 ## PCB fabrication
 
