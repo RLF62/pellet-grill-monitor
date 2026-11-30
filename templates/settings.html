@@ -31,6 +31,23 @@
 <button name="action" value="save">Save settings</button>
 </form></section>
 {% if rgb_led_available %}<script src="{{ url_for('static', filename='led-brightness.js') }}" defer></script>{% endif %}
+<section class="card"><p class="eyebrow">TEMPERATURE PROBES</p><h2>Calibrate each temperature input</h2>
+<p class="note">At a stable temperature, compare the monitor with a trusted thermometer beside the same probe. Enter the monitor's current displayed reading and the reference reading in your selected unit. Each input gets its own correction, applied to future readings and alerts. Existing cook history stays as recorded.</p>
+<p class="note">Use a comparison near your usual cooking temperature. The grill air probe (TX-1003X-AP) must not be immersed in water. A large or changing difference needs a sensor or conversion check; one-point correction cannot fix a wrong temperature curve.</p>
+{% if result == 'probe_calibration_saved' %}<p class="banner good" role="status">Probe correction saved. New samples will use it.</p>{% endif %}
+{% if result == 'probe_calibration_invalid' %}<p class="banner bad" role="alert">Enter valid temperatures and a correction no larger than 30°F (16.7°C).</p>{% endif %}
+{% for channel, label in [('grill', 'Grill air (A0)'), ('probe1', 'Food probe 1 (A1)'), ('probe2', 'Food probe 2 (A2)')] %}
+<form method="post" action="{{ url_for('save_probe_calibration') }}">
+<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="channel" value="{{ channel }}">
+<h3>{{ label }}</h3>
+<p>Current correction: <strong>{% if intervals.temperature_unit == 'C' %}{{ (probe_offsets[channel] * 5 / 9) | round(1) }}°C{% else %}{{ probe_offsets[channel] | round(1) }}°F{% endif %}</strong></p>
+<label>Monitor reading (°{{ intervals.temperature_unit }})<input name="monitor_reading" type="number" step="0.1" min="-20" max="600" required></label>
+<label>Trusted reference (°{{ intervals.temperature_unit }})<input name="reference_reading" type="number" step="0.1" min="-20" max="600" required></label>
+<button name="action" value="save">Save {{ label }} correction</button>
+<button name="action" value="reset" formnovalidate>Clear correction</button>
+</form>
+{% endfor %}
+</section>
 <section class="card"><p class="eyebrow">PELLET SENSOR</p><h2>Calibrate hopper level</h2>
 <p class="note">Start live readings to see the sensor update every second. With the hopper empty, wait for a stable reading, use it for Empty, and save. Fill the hopper, use the live reading for Full, and save. Stop live readings to return to normal sampling. You can enter the readings manually too.</p>
 <p>Current sensor reading: <strong id="pellet-raw">{{ pellet_raw if pellet_raw is not none else 'Unavailable' }}</strong> raw counts · Level: <strong id="pellet-percent">{{ (pellet_percent ~ '%') if pellet_percent is not none else 'Sensor unavailable' }}</strong></p>
