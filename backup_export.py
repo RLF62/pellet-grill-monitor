@@ -10,7 +10,7 @@ BASE = Path(__file__).resolve().parent
 FILES = (
     "data/readings.csv", "data/Cooking_Times.txt", "data/Cooking_Times.tmp",
     "private/cook-session.json", "private/cook-history.json",
-    "private/pellet-calibration.json", "private/update-settings.json",
+    "private/pellet-calibration.json", "private/probe-calibration.json", "private/update-settings.json",
     "private/alert-settings.json",
 )
 
