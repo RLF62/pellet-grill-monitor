@@ -57,7 +57,7 @@ def calibrate(channel, monitor_reading, reference_reading, unit="F"):
     monitor, reference = float(monitor_reading), float(reference_reading)
     if not all(math.isfinite(value) and -20 <= value <= 600 for value in (monitor, reference)):
         raise ValueError("Temperature out of range")
-    change_f = (reference - monitor) * (5 / 9 if unit == "C" else 1)
+    change_f = (reference - monitor) * (9 / 5 if unit == "C" else 1)
     current = load()
     new_offset = round(current[channel] + change_f, 3)
     if abs(new_offset) > 30:
