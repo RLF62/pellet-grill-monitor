@@ -17,7 +17,7 @@ The installer adds an ADS1115 overlay at I²C address `0x49` if the four channel
 
 ## Before powering a custom board
 
-Read the [parts list and PCB notes](../hardware/PARTS.md). The shared OSH Park board is a prototype, and the supplied DipTrace footprint does not prove that a purchased module or LED has the same pin order. Check the power connector polarity, the ADS1115 module's supply and SDA/SCL voltage at the Pi, and each sensor's output range. Check the RGB LED's actual common-cathode and color leads; its red, green, and blue channels need suitable current limiting. Resolve those electrical checks before connecting the board to the Pi.
+Read the [assembly and first power-up guide](../hardware/ASSEMBLY.md) and [parts list](../hardware/PARTS.md). The shared OSH Park board is a prototype, and the supplied DipTrace footprint does not prove that a purchased module or LED has the same pin order. Check the power connector polarity, the ADS1115 module's supply and SDA/SCL voltage at the Pi, and each sensor's output range. Check the RGB LED's actual common-cathode and color leads; its red, green, and blue channels need suitable current limiting. Resolve those electrical checks before connecting the board to the Pi.
 
 ## Fresh install
 
