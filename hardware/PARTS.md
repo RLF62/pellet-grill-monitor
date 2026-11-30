@@ -36,8 +36,13 @@ The software expects the ADS1115 at I²C address `0x49`. The original board layo
 | 5.5 × 2.1 mm panel-mount barrel socket | 1 | [Amazon example](https://www.amazon.com/dp/B083W2YGXF) | Confirm polarity, current rating, and fit. |
 | 2.5 mm mono panel-mount jack | 3 | [ACE4Parts](https://ace4parts.com/collections/2-5mm-connector/products/mono-2-conductor-2-5mm-snap-in-type) | For the three ThermoWorks probe connections; confirm mechanical fit and tip/sleeve contacts. |
 | Right-angle 3.5 mm stereo pigtail | Optional | [Adafruit](https://www.adafruit.com/product/1700) or [Amazon example](https://www.amazon.com/dp/B0GR94SSRJ) | Listed as a wiring accessory only; it is **not** a direct mate for the probes' 2.5 mm jacks. Check the intended use before ordering. |
+| JST PH 2.0 mm top-entry 2-position PCB header, B2B-PH-K-S | 4 | [JST PH datasheet](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) | DipTrace footprints at 5 V and A0–A2; mating housings and crimp contacts are separate. |
+| JST PH 2.0 mm top-entry 3-position PCB header, B3B-PH-K-S | 1 | [JST PH datasheet](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) | DipTrace footprint at A3 pellet sensor; confirm cable wiring. |
+| 0805 resistor, 100 kΩ | 3 | Choose an 0805 supplier | R1–R3 probe-divider positions in the DipTrace layout. |
+| 0805 resistor, 330 Ω | 1 | Choose an 0805 supplier | R5, red LED channel. |
+| 0805 resistor, 150 Ω | 2 | Choose an 0805 supplier | R6 green and R7 blue; verify brightness and current with the chosen LED. |
 
-The newest DipTrace layout contains three 100 kΩ 0805 probe-divider resistors (R1–R3) and three 0805 LED resistors: **R5 = 330 Ω red, R6 = 150 Ω green, R7 = 150 Ω blue**. R4, the former shared 470 Ω cathode resistor, is no longer placed. It also contains headers and JST-style sensor/power connectors. Select exact LED, connector, and header part numbers after validating the circuit and footprints.
+The newest DipTrace layout contains three 100 kΩ 0805 probe-divider resistors (R1–R3) and three 0805 LED resistors: **R5 = 330 Ω red, R6 = 150 Ω green, R7 = 150 Ω blue**. R4, the former shared 470 Ω cathode resistor, is no longer placed. The JST PH PCB header footprints are listed above; select matching housings and crimp contacts separately, and verify lead orientation and fit before purchasing.
 
 ## Before fabricating the PCB
 
