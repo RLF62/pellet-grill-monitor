@@ -23,6 +23,12 @@ The dashboard shows the grill, two probes, pellet hopper, Pi temperature and Wi-
 - The pellet box warns when the raw sensor signal falls outside its calibrated range. A steady downward trend can show an approximate number of hours of pellets remaining; a changing or short trend shows no estimate.
 - Estimated time to target appears below each gauge when the current cook has a target and recent readings show a rising trend. The estimate recalculates with every new sensor sample and may change substantially during warmup. A moved probe begins a new trend; cooling or steady readings show “calculating” until there is a useful rise. A missing probe shows no estimate.
 
+## Calibrate temperature probes
+
+In **Settings → Calibrate each temperature input**, compare the grill air probe or a food probe with a trusted thermometer at a stable temperature near your usual cooking range. Enter the temperature currently shown by the monitor and the reference temperature for that input, then save. A separate correction is kept for Grill air (A0), Food probe 1 (A1), and Food probe 2 (A2). Repeat for the other connected probes. A correction affects future samples, chart points, estimates, and alerts; existing cook history is left intact. Use **Clear correction** for a replacement probe or to return an input to its uncorrected reading.
+
+The grill air probe TX-1003X-AP must not be immersed in water. You can check the food probes in a crushed-ice bath at 32°F (0°C), but a comparison closer to cooking temperature is more useful for cooking. If the difference is large or changes with temperature, inspect the sensor and conversion formula rather than forcing a one-point correction.
+
 ## Cook Presets
 
 ![Saved cook targets](images/cooks.png)
