@@ -11,6 +11,7 @@ from pathlib import Path
 
 import cook_presets
 import pellet_calibration
+import probe_calibration
 import update_settings
 
 BASE = Path(__file__).resolve().parent
@@ -74,10 +75,11 @@ def wifi_signal():
 def sample(device=None, active_path=ACTIVE):
     raw = read_channels(device or find_adc())
     cook = cook_presets.active_cook(active_path)
+    offsets = probe_calibration.load()
     return dict(time=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                grill=thermistor_f(raw[0]), pellets=pellet_percent(raw[3]), pellet_raw=round(raw[3]),
-                wifi=wifi_signal(), probe1=thermistor_f(raw[1]),
-                probe2=thermistor_f(raw[2]), probe1_target=cook["probe1"] if cook else None,
+                grill=probe_calibration.correct(thermistor_f(raw[0]), offsets["grill"]), pellets=pellet_percent(raw[3]), pellet_raw=round(raw[3]),
+                wifi=wifi_signal(), probe1=probe_calibration.correct(thermistor_f(raw[1]), offsets["probe1"]),
+                probe2=probe_calibration.correct(thermistor_f(raw[2]), offsets["probe2"]), probe1_target=cook["probe1"] if cook else None,
                 probe2_target=cook["probe2"] if cook else None,
                 grill_target=cook["grill"] if cook else None, pi_temp=pi_temp_f())
 
