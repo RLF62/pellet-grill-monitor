@@ -61,7 +61,7 @@ A recorded warmup example shows an estimate beneath the Grill gauge. It recalcul
 | Notifications | Configure Pushover keys and individual alerts. |
 | Settings | Change the page name, set sensor and browser update intervals, toggle gauge tick marks and time-to-target estimates, adjust an optional RGB status LED, calibrate empty and full hopper readings, and check GitHub for software updates. |
 
-For a build, start with [assembly and first power-up](hardware/ASSEMBLY.md), then the [parts and suppliers](hardware/PARTS.md). The PCB layout is an unverified prototype; review the electrical checks before fabrication.
+For the current module-based prototype, start with [assembly and first power-up](hardware/ASSEMBLY.md), then the [parts and suppliers](hardware/PARTS.md). For a future PCB assembled with the **bare ADS1115 chip**, use the separate [onboard ADC wiring and parts plan](hardware/ADS1115_ONBOARD.md). The current shared PCB layout is an unverified prototype and does not contain the bare-chip footprint; review the electrical checks before fabrication.
 
 [![Order PCB from OSH Park](https://oshpark.com/assets/badge-5b7ec47045b78aef6eb9d83b3bac6b1920de805e9a0c227658eac6e19a045b9c.png)](https://oshpark.com/shared_projects/Cw0KDfW4)
 
