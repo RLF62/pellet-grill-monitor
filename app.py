@@ -335,16 +335,19 @@ def api_pellet_sensor():
 @app.route("/api/probe-sensor")
 def api_probe_sensor():
     """Read each connected temperature input directly for live calibration."""
+    channel = request.args.get("channel", "")
+    if channel not in probe_calibration.CHANNELS:
+        abort(400)
     try:
-        raw = collector.read_channels(collector.find_adc(), count=1)
-        offsets = probe_calibration.load()
+        device = collector.find_adc()
+        index = probe_calibration.CHANNELS.index(channel)
+        raw = int((device / "in_voltage{}_raw".format(index)).read_text().strip())
+        offset = probe_calibration.load()[channel]
         unit = update_settings.load()["temperature_unit"]
-        readings = {}
-        for index, channel in enumerate(probe_calibration.CHANNELS):
-            fahrenheit = probe_calibration.correct(collector.thermistor_f(raw[index]), offsets[channel])
-            readings[channel] = (round((fahrenheit - 32) * 5 / 9, 1) if unit == "C"
-                                 else round(fahrenheit, 1)) if fahrenheit else None
-        return jsonify({"readings": readings, "unit": unit})
+        fahrenheit = probe_calibration.correct(collector.thermistor_f(raw), offset)
+        reading = (round((fahrenheit - 32) * 5 / 9, 1) if unit == "C"
+                   else round(fahrenheit, 1)) if fahrenheit else None
+        return jsonify({"channel": channel, "reading": reading, "unit": unit})
     except (OSError, ValueError):
         app.logger.exception("Live probe reading failed")
         return jsonify({"error": "Temperature sensors unavailable"}), 503
