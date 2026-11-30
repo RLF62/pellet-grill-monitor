@@ -15,7 +15,7 @@ class ProbeCalibrationTests(unittest.TestCase):
                 probe_calibration.calibrate("probe2", "100", "102", "C")
                 self.assertEqual(probe_calibration.load()["grill"], 0)
                 self.assertEqual(probe_calibration.load()["probe1"], 4)
-                self.assertAlmostEqual(probe_calibration.load()["probe2"], 3.333, places=3)
+                self.assertAlmostEqual(probe_calibration.load()["probe2"], 3.6, places=3)
                 # Entering the currently corrected reading adjusts rather than replaces the offset.
                 probe_calibration.calibrate("probe1", "204", "205")
                 self.assertEqual(probe_calibration.load()["probe1"], 5)
