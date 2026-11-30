@@ -32,8 +32,8 @@
 </form></section>
 {% if rgb_led_available %}<script src="{{ url_for('static', filename='led-brightness.js') }}" defer></script>{% endif %}
 <section class="card" id="probe-calibration" data-url="{{ url_for('api_probe_sensor') }}"><p class="eyebrow">TEMPERATURE PROBES</p><h2>Calibrate each temperature input</h2>
-<p class="note">The monitor readings below update directly from the ADC every second while this page is open. Hold each probe beside a trusted thermometer at a stable temperature, enter the trusted reference reading, then save that input. Each correction applies to future readings and alerts. Existing cook history stays as recorded.</p>
-<p id="probe-live-status" role="status">Connecting to temperature sensors…</p>
+<p class="note">Select Start calibration for one input to read it every second. Hold that probe beside a trusted thermometer; when both readings stabilize, select Stop to hold the monitor reading, enter the trusted reference, then save. Each correction applies to future readings and alerts. Existing cook history stays as recorded.</p>
+<p id="probe-live-status" role="status">Select Start calibration beside the input you want to check.</p>
 <p class="note">Use a comparison near your usual cooking temperature. The grill air probe (TX-1003X-AP) must not be immersed in water. A large or changing difference needs a sensor or conversion check; one-point correction cannot fix a wrong temperature curve.</p>
 {% if result == 'probe_calibration_saved' %}<p class="banner good" role="status">Probe correction saved. New samples will use it.</p>{% endif %}
 {% if result == 'probe_calibration_invalid' %}<p class="banner bad" role="alert">Enter valid temperatures and a correction no larger than 30°F (16.7°C).</p>{% endif %}
@@ -42,7 +42,8 @@
 <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="channel" value="{{ channel }}">
 <h3>{{ label }}</h3>
 <p>Current correction: <strong>{% if intervals.temperature_unit == 'C' %}{{ (probe_offsets[channel] * 5 / 9) | round(1) }}°C{% else %}{{ probe_offsets[channel] | round(1) }}°F{% endif %}</strong></p>
-<label>Live monitor reading (°{{ intervals.temperature_unit }})<input name="monitor_reading" type="number" step="0.1" min="-20" max="600" data-probe-channel="{{ channel }}" placeholder="Waiting for sensor" readonly required></label>
+<button type="button" class="secondary" data-probe-start="{{ channel }}" aria-pressed="false">Start calibration</button>
+<label>Monitor reading (°{{ intervals.temperature_unit }})<input name="monitor_reading" type="number" step="0.1" min="-20" max="600" data-probe-channel="{{ channel }}" placeholder="Select Start calibration" readonly required></label>
 <label>Trusted reference (°{{ intervals.temperature_unit }})<input name="reference_reading" type="number" step="0.1" min="-20" max="600" required></label>
 <button name="action" value="save">Save {{ label }} correction</button>
 <button name="action" value="reset" formnovalidate>Clear correction</button>
