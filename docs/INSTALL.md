@@ -13,7 +13,7 @@ The installer is for a **fresh Raspberry Pi OS Lite 32-bit (Trixie 13 or newer, 
 | `in_voltage2_raw` | Probe 2 |
 | `in_voltage3_raw` | Pellet level |
 
-The installer adds an ADS1115 overlay at I²C address `0x49` if the four channels are absent. Confirm I²C power and voltage, pin wiring, sensor types and calibration against a trusted thermometer before using readings or alerts. The collector uses 5000 raw counts as empty and 24600 as full by default. Calibrate both values in Settings for your hopper and sensor. With a rising signal, a reading far below the calibrated empty point is shown as unavailable instead of reporting an empty hopper. Check sensor power, ground, connector and A3 signal if that happens.
+The installer adds an ADS1115 overlay at I²C address `0x49` if the four channels are absent. One ADS1115 reads all four analog inputs, including the Sharp pellet sensor on A3; that sensor has no I²C address. A future assembled-chip board can provide an address selection footprint, but its default must be 0x49 to work with this installer. Confirm I²C power and voltage, pin wiring, sensor types and calibration against a trusted thermometer before using readings or alerts. The collector uses 5000 raw counts as empty and 24600 as full by default. Calibrate both values in Settings for your hopper and sensor. With a rising signal, a reading far below the calibrated empty point is shown as unavailable instead of reporting an empty hopper. Check sensor power, ground, connector and A3 signal if that happens.
 
 ## Before powering a custom board
 
