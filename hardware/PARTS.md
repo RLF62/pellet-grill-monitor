@@ -1,6 +1,6 @@
 # Pellet grill monitor hardware and suppliers
 
-This list corresponds to Rick's DipTrace PCB layout and the four inputs expected by the current collector. The board design is a prototype and has not been electrically verified for fabrication. The original DipTrace file is retained with the project owner; this page records its parts and the checks needed before publishing fabrication files.
+This list is based on the latest owner-supplied DipTrace PCB revision (pellet-grill-monitor(3).dipxml) and the four inputs expected by the collector. Component Value fields in that layout identify several supplier parts; other footprints still need exact purchasing choices. The board remains a prototype without an independent electrical or assembled-build verification.
 
 ## Sensor and GPIO map
 
@@ -14,7 +14,7 @@ This list corresponds to Rick's DipTrace PCB layout and the four inputs expected
 | Pi GPIO27 / header 13 | Green LED | Common-cathode RGB LED |
 | Pi GPIO22 / header 15 | Blue LED | Common-cathode RGB LED |
 
-The newest supplied DipTrace revision labels the LED footprint **1 Blue, 2 Green, 3 Common Cathode, 4 Red**. These labels describe the footprint, not the apparent left-to-right order when viewing the loose LED or the back of the board; the row reverses from the other side. Confirm the purchased LED's polarity and color leads with its own datasheet or a current-limited diode test before soldering. The [LEDSupply 5 mm RGB part](https://www.ledsupply.com/leds/5mm-rgb-common-anode) has the same stated lead labels but is **common anode**, so it is not compatible with this common-cathode board or its active-high LED software.
+The latest DipTrace LED footprint labels its pads **1 Blue, 2 Green, 3 Common Cathode, 4 Red**. Viewed from the **top/component side with the flat edge of the LED outline on the left**, the physical pads run **Red – Common Cathode – Green – Blue** left to right. The footprint numbers run right to left in that view; flipping the board reverses the apparent order again. SparkFun's COM-00105 is common cathode and shows the same physical color sequence in its wiring guidance, but confirm the actual LED's flat/longest lead and mechanical lead spacing before soldering. The [LEDSupply RGB part](https://www.ledsupply.com/leds/5mm-rgb-common-anode) is **common anode** and is incompatible with this PCB and its active-high software.
 
 The software expects the ADS1115 at I²C address `0x49`. The original board layout connects its address pin to 5 V. Confirm the selected module's address jumper and supply behavior.
 
@@ -28,7 +28,7 @@ The software expects the ADS1115 at I²C address `0x49`. The original board layo
 | --- | ---: | --- | --- |
 | Raspberry Pi Zero 2 W, SC0721 | 1 | [DigiKey](https://www.digikey.com/en/products/detail/raspberry-pi/SC0721/24627135) | Use a suitable header for the board. |
 | ADS1115 16-bit, four-channel module, Makerfabs MSO1115AD | 1 | [Makerfabs](https://www.makerfabs.com/4-channel-a-d-module-ads1115.html) | The revised DipTrace layout identifies Makerfabs SKU MSO1115AD on a ten-pin single-row header. Verify the module's dimensions, header order, supply, and I²C voltage before assembly. |
-| 5 mm through-hole common-cathode RGB LED, OWOFYDR (candidate) | 1 | [Amazon](https://www.amazon.com/dp/B09BHV92WD) | Confirm common cathode and color lead order against the DipTrace footprint before fitting; the listing alone does not establish an exact pinout. |
+| 5 mm clear common-cathode RGB LED, COM-00105 | 1 | [SparkFun](https://www.sparkfun.com/led-rgb-clear-common-cathode.html) | Preferred documented candidate: check body/lead spacing, flat orientation and actual colors before soldering. The older [OWOFYDR Amazon listing](https://www.amazon.com/dp/B09BHV92WD) is an alternate candidate without a verified pinout. |
 | ThermoWorks TX-1003X-AP high-temperature air probe | 1 | [ThermoWorks](https://www.thermoworks.com/products/tx-1003x-ap) | Grill temperature, A0. |
 | ThermoWorks TX-1004X-SP penetration probe | 2 | [ThermoWorks](https://www.thermoworks.com/products/tx-1004x-sp) | Food temperatures, A1 and A2. |
 | Olimex SNS-GP2Y0A21YK0F distance sensor | 1 | [DigiKey](https://www.digikey.com/en/products/detail/olimex-ltd/SNS-GP2Y0A21YK0F/21662340) | Hopper level, A3; calibrate empty and full after installation. |
@@ -37,13 +37,13 @@ The software expects the ADS1115 at I²C address `0x49`. The original board layo
 | 2.5 mm mono panel-mount jack | 3 | [ACE4Parts](https://ace4parts.com/collections/2-5mm-connector/products/mono-2-conductor-2-5mm-snap-in-type) | For the three ThermoWorks probe connections; confirm mechanical fit and tip/sleeve contacts. |
 | Right-angle 3.5 mm stereo pigtail | Optional | [Adafruit](https://www.adafruit.com/product/1700) or [Amazon example](https://www.amazon.com/dp/B0GR94SSRJ) | Listed as a wiring accessory only; it is **not** a direct mate for the probes' 2.5 mm jacks. Check the intended use before ordering. |
 
-The newest DipTrace layout contains three 100 kΩ 0805 probe-divider resistors and three 0805 LED resistors: **R5 = 330 Ω red, R6 = 150 Ω green, R7 = 150 Ω blue**. R4, the former shared 470 Ω cathode resistor, is no longer placed. It also contains headers and JST-style sensor/power connectors. Select exact LED, connector, and header part numbers after validating the circuit and footprints.
+The newest DipTrace layout contains three 100 kΩ 0805 probe-divider resistors (R1–R3) and three 0805 LED resistors: **R5 = 330 Ω red, R6 = 150 Ω green, R7 = 150 Ω blue**. R4, the former shared 470 Ω cathode resistor, is no longer placed. It also contains headers and JST-style sensor/power connectors. Select exact LED, connector, and header part numbers after validating the circuit and footprints.
 
 ## Before fabricating the PCB
 
 1. The layout feeds the Makerfabs ADC module from **5 V** and runs SDA/SCL directly to the Pi's **3.3 V GPIO**. Check the module schematic or measure its I²C idle voltage. If the module pulls I²C up to 5 V, revise the board to power it safely from 3.3 V with compatible sensor signals, or add proper bidirectional level shifting. An ADS1115 board from another supplier may also have a different footprint.
-2. The newest layout routes GPIO17 through R5 (330 Ω) to red, GPIO27 through R6 (150 Ω) to green, and GPIO22 through R7 (150 Ω) to blue. The common cathode joins the ground net directly. Physical Pi pin 9 is unused; Pi ground pins 6, 14, 20, 25, 30, 34, and 39 connect to the ground net. The owner's OWOFYDR chart gives red forward voltage of 2.0–2.2 V and green/blue of 3.0–3.2 V at 20 mA. These resistor values are test starting points, not verified production values. Measure actual current and brightness with the purchased LED; green and blue have little headroom on 3.3 V GPIO. Never apply 5 V to Pi GPIO.
+2. The newest layout routes GPIO17 through R5 (330 Ω) to red, GPIO27 through R6 (150 Ω) to green, and GPIO22 through R7 (150 Ω) to blue. The common cathode joins the ground net directly. Physical Pi pin 9 is unused; Pi ground pins 6, 14, 20, 25, 30, 34, and 39 connect to the ground net. SparkFun lists typical forward voltages of 2.0 V red and 3.2 V for both green and blue for COM-00105. The separate OWOFYDR chart lists red 2.0–2.2 V and green/blue 3.0–3.2 V at 20 mA. These resistor values are test starting points, not verified production values. Measure actual current and brightness with the purchased LED; green and blue have little headroom on 3.3 V GPIO. Never apply 5 V to Pi GPIO.
 3. Confirm the Pi power input path, connector polarity, regulator/rail voltage, and grounding on the actual board. Verify every sensor's output is within the ADC's powered input range.
 4. The software's thermistor and pellet conversions reflect the original installation. Verify measured temperatures against a trusted thermometer and calibrate the hopper after assembly.
 
-See [installation and wiring](../docs/INSTALL.md) for the software configuration. ThermoWorks describes its probes for its own instruments; using them with this custom monitor depends on the project's divider and calibration, not manufacturer support.
+See [assembly and first power-up](ASSEMBLY.md) for the build sequence and [installation and wiring](../docs/INSTALL.md) for the software configuration. ThermoWorks describes its probes for its own instruments; using them with this custom monitor depends on the project's divider and calibration, not manufacturer support.
