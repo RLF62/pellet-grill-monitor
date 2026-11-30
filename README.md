@@ -18,7 +18,7 @@ Open the URL printed at the end. Reboot first if the installer enables the ADC o
 
 ## First use
 
-1. Check the [hardware and supplier list](hardware/PARTS.md) before powering a custom board. The shared PCB is an unverified prototype; confirm its ADC supply and I²C voltage, LED resistors, polarity, and connector pinout.
+1. Follow the [assembly and first power-up guide](hardware/ASSEMBLY.md) and its [parts list](hardware/PARTS.md) before powering a custom board. The shared PCB is an unverified prototype; confirm its ADC supply and I²C voltage, LED resistors, polarity, and connector pinout.
 2. Follow the [fresh-install instructions](docs/INSTALL.md). Reboot if prompted, then open the address printed by the installer from a device on the same trusted LAN.
 3. In **Settings → Calibrate hopper level**, record stable Empty and Full readings. Compare the displayed grill and probe temperatures with a trusted thermometer.
 4. In **Cook Presets**, save a name and targets, then activate the cook. Targets and time estimates are for monitoring; set and verify the grill's own controls separately.
@@ -61,7 +61,7 @@ A recorded warmup example shows an estimate beneath the Grill gauge. It recalcul
 | Notifications | Configure Pushover keys and individual alerts. |
 | Settings | Change the page name, set sensor and browser update intervals, toggle gauge tick marks and time-to-target estimates, adjust an optional RGB status LED, calibrate empty and full hopper readings, and check GitHub for software updates. |
 
-For the PCB connection map and supplier list, see [hardware and parts](hardware/PARTS.md). The PCB layout is an unverified prototype; review the electrical checks there before fabrication.
+For a build, start with [assembly and first power-up](hardware/ASSEMBLY.md), then the [parts and suppliers](hardware/PARTS.md). The PCB layout is an unverified prototype; review the electrical checks before fabrication.
 
 [![Order PCB from OSH Park](https://oshpark.com/assets/badge-5b7ec47045b78aef6eb9d83b3bac6b1920de805e9a0c227658eac6e19a045b9c.png)](https://oshpark.com/shared_projects/Cw0KDfW4)
 
