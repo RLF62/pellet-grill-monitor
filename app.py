@@ -18,6 +18,7 @@ from flask import Flask, Response, abort, jsonify, redirect, render_template, re
 from alert_rules import DEFAULTS
 import cook_presets
 import pellet_calibration
+import probe_calibration
 import update_settings
 import update_manager
 import backup_export
@@ -351,6 +352,7 @@ def settings():
     raw = pellet_calibration.current_raw()
     return render_template("settings.html", intervals=update_settings.load(),
                            pellet_calibration=calibration, pellet_raw=raw,
+                           probe_offsets=probe_calibration.load(),
                            pellet_percent=pellet_calibration.percent(raw, calibration) if raw is not None else None,
                            rgb_led_available=Path("/etc/systemd/system/traeger-led.service").exists(),
                            shutdown_available=shutdown_manager.available(),
@@ -387,6 +389,24 @@ def save_pellet_calibration():
         return redirect(url_for("settings", result="calibration_saved"))
     except (ValueError, TypeError):
         return redirect(url_for("settings", result="calibration_invalid"))
+
+
+@app.route("/settings/probe-calibration", methods=["POST"])
+def save_probe_calibration():
+    check_csrf()
+    if not safe_credential_form():
+        abort(403)
+    try:
+        channel = request.form.get("channel", "")
+        if request.form.get("action") == "reset":
+            probe_calibration.reset(channel)
+        else:
+            probe_calibration.calibrate(channel, request.form.get("monitor_reading", ""),
+                                        request.form.get("reference_reading", ""),
+                                        update_settings.load()["temperature_unit"])
+        return redirect(url_for("settings", result="probe_calibration_saved"))
+    except (ValueError, TypeError):
+        return redirect(url_for("settings", result="probe_calibration_invalid"))
 
 
 @app.route("/settings/software-update", methods=["POST"])
