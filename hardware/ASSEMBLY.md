@@ -2,7 +2,7 @@
 
 [Start here](../README.md) · [Parts and suppliers](PARTS.md) · [Pi installation](../docs/INSTALL.md)
 
-This guide describes the owner-supplied `pellet-grill-monitor(3).dipxml` layout. The owner also supplied a file named `GRILL_MAKER_RASPi.v12_gerber.zip`, but the Gerbers and the [shared OSH Park project](https://oshpark.com/shared_projects/Cw0KDfW4) have **not** been independently compared with that DipTrace revision. Check the fabrication preview against the layout before ordering. The board has not been validated as an assembled build.
+This guide describes the owner-supplied `pellet-grill-monitor(3).dipxml` layout. A [separate future-board plan](ADS1115_ONBOARD.md) describes a directly mounted ADS1115 with a selectable 0x49/0x48 address; it is **not** represented by this prototype or its OSH Park link. The owner also supplied a file named `GRILL_MAKER_RASPi.v12_gerber.zip`, but the Gerbers and the [shared OSH Park project](https://oshpark.com/shared_projects/Cw0KDfW4) have **not** been independently compared with that DipTrace revision. Check the fabrication preview against the layout before ordering. The board has not been validated as an assembled build.
 
 ## 1. Gather the parts
 
