@@ -17,6 +17,7 @@ from datetime import datetime, timedelta
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_file, session, url_for
 from alert_rules import DEFAULTS
 import cook_presets
+import collector
 import pellet_calibration
 import probe_calibration
 import update_settings
@@ -329,6 +330,27 @@ def api_pellet_sensor():
     raw = pellet_calibration.current_raw()
     level = pellet_calibration.percent(raw) if raw is not None else None
     return jsonify({"raw": raw, "percent": level, "status": pellet_calibration.health(raw)})
+
+
+@app.route("/api/probe-sensor")
+def api_probe_sensor():
+    """Read each connected temperature input directly for live calibration."""
+    channel = request.args.get("channel", "")
+    if channel not in probe_calibration.CHANNELS:
+        abort(400)
+    try:
+        device = collector.find_adc()
+        index = probe_calibration.CHANNELS.index(channel)
+        raw = int((device / "in_voltage{}_raw".format(index)).read_text().strip())
+        offset = probe_calibration.load()[channel]
+        unit = update_settings.load()["temperature_unit"]
+        fahrenheit = probe_calibration.correct(collector.thermistor_f(raw), offset)
+        reading = (round((fahrenheit - 32) * 5 / 9, 1) if unit == "C"
+                   else round(fahrenheit, 1)) if fahrenheit else None
+        return jsonify({"channel": channel, "reading": reading, "unit": unit})
+    except (OSError, ValueError):
+        app.logger.exception("Live probe reading failed")
+        return jsonify({"error": "Temperature sensors unavailable"}), 503
 
 
 @app.route("/settings", methods=["GET", "POST"])
